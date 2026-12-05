@@ -11,9 +11,9 @@ object CursorSpecification extends ArgonautSpec {
     Json->Cursor->withFocus                    ${prop((j: Json) => (+j).focus === j)}
     withFocus on focus changes nothing         ${prop((c: Cursor) => c.withFocus(_ => c.focus) === c)}
     withFocus identity changes nothing         ${prop((c: Cursor) => c.withFocus(j => j) === c)}
-    >-> aliases withFocus                      ${prop((c: Cursor, f: Json => Json) => (c withFocus f) === (c >-> f))}
-    set gives focus                            ${prop((c: Cursor, j: Json) => (c set j).focus === j)}
-    := aliases set                             ${prop((c: Cursor, j: Json) => (c set j) === (c := j))}
+    >-> aliases withFocus                      ${prop((c: Cursor, f: Json => Json) => c.withFocus(f) === (c >-> f))}
+    set gives focus                            ${prop((c: Cursor, j: Json) => c.set(j).focus === j)}
+    := aliases set                             ${prop((c: Cursor, j: Json) => c.set(j) === (c := j))}
     lefts head is left                         ${prop((c: Cursor) =>
       c.lefts forall (a => a.headOption == c.left.map(_.focus))
     )}

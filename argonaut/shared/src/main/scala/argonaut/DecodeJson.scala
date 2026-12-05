@@ -355,8 +355,8 @@ trait DecodeJsons extends GeneratedDecodeJsons {
       val l = (a --\ "Left").success
       val r = (a --\ "Right").success
       (l, r) match {
-        case (Some(c), None) => ea(c) map (Left(_))
-        case (None, Some(c)) => eb(c) map (Right(_))
+        case (Some(c), None) => ea(c).map(Left(_))
+        case (None, Some(c)) => eb(c).map(Right(_))
         case _ => DecodeResult.fail("[A, B]Either[A, B]", a.history)
       }
     })

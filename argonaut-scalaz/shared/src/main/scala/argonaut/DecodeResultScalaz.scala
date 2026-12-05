@@ -32,8 +32,8 @@ trait DecodeResultScalazs {
   implicit def DecodeResultMonad: Monad[DecodeResult] & Traverse[DecodeResult] = new Monad[DecodeResult]
     with Traverse[DecodeResult] {
     def point[A](a: => A) = DecodeResult.ok(a)
-    def bind[A, B](a: DecodeResult[A])(f: A => DecodeResult[B]) = a flatMap f
-    override def map[A, B](a: DecodeResult[A])(f: A => B) = a map f
+    def bind[A, B](a: DecodeResult[A])(f: A => DecodeResult[B]) = a.flatMap(f)
+    override def map[A, B](a: DecodeResult[A])(f: A => B) = a.map(f)
     def traverseImpl[G[_]: Applicative, A, B](fa: DecodeResult[A])(f: A => G[B]): G[DecodeResult[B]] =
       fa.fold(
         (s, h) => DecodeResult.fail[B](s, h).pure[G],

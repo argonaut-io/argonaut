@@ -242,7 +242,7 @@ sealed abstract class Cursor extends Product with Serializable {
 
   /** Move the cursor down to a JSON array at the first element satisfying the given predicate (alias for `-\`). */
   def downAt(p: Json => Boolean): Option[Cursor] =
-    downArray flatMap (_ find p)
+    downArray.flatMap(_.find(p))
 
   /** Move the cursor down to a JSON array at the given index (alias for `downN`). */
   def =\(n: Int): Option[Cursor] =

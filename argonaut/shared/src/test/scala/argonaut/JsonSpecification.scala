@@ -55,13 +55,13 @@ object JsonSpecification extends ArgonautSpec {
 
   def effectNotIsBool = prop((j: Json) => (j.not != j) == j.isBool)
 
-  def effectWithNumber = prop((j: Json, k: JsonNumber => JsonNumber) => ((j withNumber k) == j) || j.isNumber)
+  def effectWithNumber = prop((j: Json, k: JsonNumber => JsonNumber) => (j.withNumber(k) == j) || j.isNumber)
 
-  def effectWithString = prop((j: Json, k: JsonString => JsonString) => ((j withString k) == j) || j.isString)
+  def effectWithString = prop((j: Json, k: JsonString => JsonString) => (j.withString(k) == j) || j.isString)
 
-  def effectWithArray = prop((j: Json, k: JsonArray => JsonArray) => ((j withArray k) == j) || j.isArray)
+  def effectWithArray = prop((j: Json, k: JsonArray => JsonArray) => (j.withArray(k) == j) || j.isArray)
 
-  def effectWithObject = prop((j: Json, k: JsonObject => JsonObject) => ((j withObject k) == j) || j.isObject)
+  def effectWithObject = prop((j: Json, k: JsonObject => JsonObject) => (j.withObject(k) == j) || j.isObject)
 
   def arrayPrepend = prop((j: Json, e: Json) => !j.isArray || (e -->>: j).array.map(_.head) == e.some)
 
