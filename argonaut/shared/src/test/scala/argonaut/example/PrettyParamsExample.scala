@@ -99,7 +99,7 @@ object PrettyParamsExample extends ArgonautSpec {
   |}
   """.trim.stripMargin
 
-  def is = s2"""
+  override def is = s2"""
   Can print default pretty params with 2 spaces ${person.asJson.pretty(
       defaultPrettyParams2Spaces
     ) must_== defaultPrettyParams2SpacesJson}

@@ -28,7 +28,7 @@ object PolymorphicHibridExample extends ArgonautSpec {
         } yield result
     )
 
-  def is = s2"""
+  override def is = s2"""
     Serialize class hierarchy is possible ${val dog: Animal = Dog("kutyus")
     val dogJson: String = dog.asJson.nospaces
     dogJson.decodeOption[Animal] must_== Some(dog)}

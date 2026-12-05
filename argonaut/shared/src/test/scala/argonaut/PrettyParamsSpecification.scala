@@ -31,7 +31,7 @@ object PrettyParamsSpecification extends ArgonautSpec {
             |}""".stripMargin
   )
 
-  def is = s2"""
+  override def is = s2"""
   Indentation
     lbraceLeft        $lbraceLeftIndent
     lbraceRight       $lbraceRightIndent

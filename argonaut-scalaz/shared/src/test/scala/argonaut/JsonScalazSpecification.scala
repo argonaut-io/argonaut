@@ -36,7 +36,7 @@ object JsonScalazSpecification extends ArgonautSpec {
     })
   }
 
-  def is = s2"""
+  override def is = s2"""
     JsonObjectScalaz
       asWithValidation with always failed validation      ${alwaysFailsToDecodeProp}
       asWithValidation with always successful validation  ${alwaysDecodesSuccessfully}

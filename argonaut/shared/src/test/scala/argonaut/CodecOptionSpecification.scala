@@ -8,7 +8,7 @@ object CodecOptionSpecification extends ArgonautSpec {
   implicit def ThingCodecJson: CodecJson[Thing] =
     casecodec1(Thing.apply, (a: Thing) => Option(a.value))("value")
 
-  def is = s2"""
+  override def is = s2"""
   Codec Option
     handles missing field    ${jEmptyObject.as[Thing] must_== DecodeResult.ok(Thing(None))}
     handles null field       ${Json.obj("value" := jNull).as[Thing] must_== DecodeResult.ok(Thing(None))}

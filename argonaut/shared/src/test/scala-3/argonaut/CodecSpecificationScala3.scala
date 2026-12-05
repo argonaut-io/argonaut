@@ -11,7 +11,7 @@ object CodecSpecificationScala3 extends ArgonautSpec {
     }
   }
 
-  def is = s2"""
+  override def is = s2"""
   Codec
     CodecJson[MyList[A]] derived ${testMyList}
   """

@@ -5,7 +5,7 @@ import Arbitrary.*
 import Data.*
 
 object JsonNumberSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
     fromString should
       Parse valid JSON number.                  $parseValidJsonNumbers
       Parse to Long when value fits in a Long.  $longValuesProduceLongs

@@ -6,7 +6,7 @@ import scalaz.syntax.std.option.*
 
 object JsonSpecification extends ArgonautSpec {
 
-  def is = s2"""
+  override def is = s2"""
   Json
     same value should be equal            $sameValue
     modified string should not be equal   $modString

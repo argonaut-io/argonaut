@@ -15,7 +15,7 @@ object CodecExample extends ArgonautSpec {
     (person must be_==(fred.some)) and (encodedJson must be_==(json.some))
   }
 
-  def is = s2"""
+  override def is = s2"""
   Array codec ${implicit val DecodePerson: DecodeJson[Person] =
       jdecode2(Person(_: String, _: Int))
 

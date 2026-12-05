@@ -6,7 +6,7 @@ import Scalaz.*
 import JsonObjectScalaz.*
 
 object JsonObjectScalazSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   JsonObjectScalaz
     shows  ${prop((o: JsonObject) => o.shows === o.toString)}
    """

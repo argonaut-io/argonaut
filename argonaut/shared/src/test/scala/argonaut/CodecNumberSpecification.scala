@@ -4,7 +4,7 @@ import Argonaut.*
 
 object CodecNumberSpecification extends ArgonautSpec {
 
-  def is = s2"""
+  override def is = s2"""
   Codec Numbers
     double that is not NaN or infinity encodes to number $double
     int always encodes to number                         $intToNumber

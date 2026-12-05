@@ -14,7 +14,7 @@ object CodecSpecification extends ArgonautSpec {
     }
   }
 
-  def is = s2"""
+  override def is = s2"""
   Codec
     Unit encode/decode ${encodedecode[Unit]}
     Json encode/decode ${encodedecode[Json]}

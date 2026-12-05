@@ -3,7 +3,7 @@ package argonaut
 import Argonaut.*
 
 object DecodeJsonSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   DecodeJson flatMapCursor
     Successful flatMap                    ${successfulFlatMapCursor}
     Failing flatMap                       ${failingFlatMapCursor}
