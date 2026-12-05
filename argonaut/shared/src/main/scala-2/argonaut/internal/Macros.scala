@@ -30,14 +30,15 @@ object Macros extends MacrosCompat {
           getDeclaration(c)(tpe, field.name).infoIn(tpe)
         }
         val fieldCount = fieldNames.size
+        val toEncode = c.freshName("toEncode")
         val invocations = fieldNames.map { fieldName =>
           val termName = createTermName(c)(fieldName.toString)
-          q"toEncode.$termName"
+          q"$toEncode.$termName"
         }
         val methodName = createTermName(c)(s"jencode${fieldCount}L")
         val expr = c.Expr[EncodeJson[T]] {
           q"""
-          _root_.argonaut.EncodeJson.$methodName[$tpe, ..$fieldTypes](toEncode => (..$invocations))(..$decodedNames)
+          _root_.argonaut.EncodeJson.$methodName[$tpe, ..$fieldTypes]($toEncode => (..$invocations))(..$decodedNames)
         """
         }
         // println(expr)
