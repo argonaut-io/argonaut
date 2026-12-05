@@ -12,9 +12,9 @@ object StringWrapSpecification extends ArgonautSpec {
   implicit val DecodePerson: DecodeJson[Person] =
     jdecode2L(Person(_: String, _: Int))("name", "age").setName("Person")
 
-  val validJSONTemplate: String = """{"name":"%s","age":"%s"}"""
+  private def validJSONTemplate(x1: String, x2: Int): String = s"""{"name":"${x1}","age":"${x2}"}"""
 
-  val invalidJSONTemplate: String = """{"name":"%s","ag":"%s"}"""
+  private def invalidJSONTemplate(x1: String, x2: Int): String = s"""{"name":"${x1}","ag":"${x2}"}"""
 
   def is = s2"""
   parse
@@ -36,19 +36,19 @@ object StringWrapSpecification extends ArgonautSpec {
 
     decode[X: DecodeJson]: String \\/ X
       returns the decoded Json for valid JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) { (name: String, age: Int) =>
-      val json = validJSONTemplate.format(name, age)
+      val json = validJSONTemplate(name, age)
       json.decode[Person] == Right(Person(name, age))
     }}
       returns a failure for invalid JSON ${"{".parseWith(_ => "Oops", identity) == "JSON terminates unexpectedly."}
       returns a failure for undecodable JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) { (name: String, age: Int) =>
-      val json = invalidJSONTemplate.format(name, age)
+      val json = invalidJSONTemplate(name, age)
       json.decode[Person].left.map(_.map(_._1)) must_== Left(Right("Person"))
     }}
 
     decodeWith[A, X: DecodeJson](X => A, String => A, (String, CursorHistory) => A): A
       returns the decoded and transformed Json for valid JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) {
       (name: String, age: Int) =>
-        val json = validJSONTemplate.format(name, age)
+        val json = validJSONTemplate(name, age)
         json.decodeWith[Option[Person], Person](Some.apply, _ => None, (_, _) => None) == Some(Person(name, age))
     }}  
       returns the result of the parseFailure function for invalid JSON ${"{"
@@ -57,7 +57,7 @@ object StringWrapSpecification extends ArgonautSpec {
     )}
       returns the result of the decodeFailure function for undecodable JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) {
       (name: String, age: Int) =>
-        val json = invalidJSONTemplate.format(name, age)
+        val json = invalidJSONTemplate(name, age)
         json.decodeWith[Option[Person], Person](_ => None, _ => None, (_, _) => Some(Person("Test", 5))) == Some(
           Person("Test", 5)
         )
@@ -66,21 +66,21 @@ object StringWrapSpecification extends ArgonautSpec {
     decodeOr[A, X: DecodeJson](X => A, => A): A
       returns the decoded and transformed Json for valid JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) {
       (name: String, age: Int) =>
-        val json = validJSONTemplate.format(name, age)
+        val json = validJSONTemplate(name, age)
         json.decodeOr[Option[Person], Person](Some.apply, None) == Some(Person(name, age))
     }}
       returns the result of the default function for invalid JSON ${"{"
       .decodeOr[Option[Person], Person](_ => None, Some(Person("Test", 5))) == Some(Person("Test", 5))}
       returns the result of the default function for undecodable JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) {
       (name: String, age: Int) =>
-        val json = invalidJSONTemplate.format(name, age)
+        val json = invalidJSONTemplate(name, age)
         json.decodeOr[Option[Person], Person](_ => None, Some(Person("Test", 5))) == Some(Person("Test", 5))
     }}
 
     parseOr[X](Json => X, => X): X
       returns the transformed Json for valid JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) {
       (name: String, age: Int) =>
-        val json = validJSONTemplate.format(name, age)
+        val json = validJSONTemplate(name, age)
         json.parseOr[Option[Json]](Some.apply, None) == Some(
           ("age", jString(age.toString)) ->: ("name", jString(name)) ->: jEmptyObject
         )
@@ -95,12 +95,12 @@ object StringWrapSpecification extends ArgonautSpec {
       decodeOption[X: DecodeJson]: Option[X]
       returns the decoded value wrapped in a Some for valid JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) {
       (name: String, age: Int) =>
-        val json = validJSONTemplate.format(name, age)
+        val json = validJSONTemplate(name, age)
         json.decodeOption[Person] == Some(Person(name, age))
     }}
       returns a None for invalid JSON ${"{".decodeOption[Person] == None}
       returns a None for undecodable JSON ${forAllNoShrink(alphaStr, arbitrary[Int]) { (name: String, age: Int) =>
-      val json = invalidJSONTemplate.format(name, age)
+      val json = invalidJSONTemplate(name, age)
       json.decodeOption[Person] == None
     }}
   """
