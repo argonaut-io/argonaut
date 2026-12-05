@@ -73,67 +73,67 @@ object PrettyParamsSpecification extends ArgonautSpec {
 
   def lbraceLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(lbraceLeft = indent)
-    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === """%s{"test":"value"}""".format(indent)
+    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === s"""${indent}{"test":"value"}"""
   }
   def lbraceRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(lbraceRight = indent)
-    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === """{%s"test":"value"}""".format(indent)
+    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === s"""{${indent}"test":"value"}"""
   }
   def rbraceLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(rbraceLeft = indent)
-    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === """{"test":"value"%s}""".format(indent)
+    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === s"""{"test":"value"${indent}}"""
   }
   def rbraceRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(rbraceRight = indent)
-    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === """{"test":"value"}%s""".format(indent)
+    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === s"""{"test":"value"}${indent}"""
   }
   def lbracketLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(lbracketLeft = indent)
-    prettyParams.pretty(jArray(List(jTrue, jFalse))) === """%s[true,false]""".format(indent)
+    prettyParams.pretty(jArray(List(jTrue, jFalse))) === s"""${indent}[true,false]"""
   }
   def lbracketRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(lbracketRight = indent)
-    prettyParams.pretty(jArray(List(jTrue, jFalse))) === """[%strue,false]""".format(indent)
+    prettyParams.pretty(jArray(List(jTrue, jFalse))) === s"""[${indent}true,false]"""
   }
   def rbracketLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(rbracketLeft = indent)
-    prettyParams.pretty(jArray(List(jTrue, jFalse))) === """[true,false%s]""".format(indent)
+    prettyParams.pretty(jArray(List(jTrue, jFalse))) === s"""[true,false${indent}]"""
   }
   def rbracketRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(rbracketRight = indent)
-    prettyParams.pretty(jArray(List(jTrue, jFalse))) === """[true,false]%s""".format(indent)
+    prettyParams.pretty(jArray(List(jTrue, jFalse))) === s"""[true,false]${indent}"""
   }
   def lrbracketsEmptyIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(lrbracketsEmpty = indent)
-    prettyParams.pretty(jEmptyArray) === """[%s]""".format(indent)
+    prettyParams.pretty(jEmptyArray) === s"""[${indent}]"""
   }
   def arrayCommaLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(arrayCommaLeft = indent)
-    prettyParams.pretty(jArray(List(jTrue, jFalse))) === """[true%s,false]""".format(indent)
+    prettyParams.pretty(jArray(List(jTrue, jFalse))) === s"""[true${indent},false]"""
   }
   def arrayCommaRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(arrayCommaRight = indent)
-    prettyParams.pretty(jArray(List(jTrue, jFalse))) === """[true,%sfalse]""".format(indent)
+    prettyParams.pretty(jArray(List(jTrue, jFalse))) === s"""[true,${indent}false]"""
   }
   def objectCommaLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(preserveOrder = true, objectCommaLeft = indent)
     prettyParams.pretty(
       ("test" := "value") ->: ("test2" := "value2") ->: jEmptyObject
-    ) === """{"test":"value"%s,"test2":"value2"}""".format(indent)
+    ) === s"""{"test":"value"${indent},"test2":"value2"}"""
   }
   def objectCommaRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(preserveOrder = true, objectCommaRight = indent)
     prettyParams.pretty(
       ("test" := "value") ->: ("test2" := "value2") ->: jEmptyObject
-    ) === """{"test":"value",%s"test2":"value2"}""".format(indent)
+    ) === s"""{"test":"value",${indent}"test2":"value2"}"""
   }
   def colonLeftIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(colonLeft = indent)
-    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === """{"test"%s:"value"}""".format(indent)
+    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === s"""{"test"${indent}:"value"}"""
   }
   def colonRightIndent = prop { (indent: String) =>
     val prettyParams = PrettyParams.nospace.copy(colonRight = indent)
-    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === """{"test":%s"value"}""".format(indent)
+    prettyParams.pretty(("test" := "value") ->: jEmptyObject) === s"""{"test":${indent}"value"}"""
   }
   def preserveOrder = prop { (preserve: Boolean, pairs: JsonAssocList) =>
     val prettyParams = PrettyParams.nospace.copy(preserveOrder = preserve)
