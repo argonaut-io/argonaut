@@ -9,7 +9,7 @@ object JsonFilesSpecBase {
 }
 
 abstract class JsonFilesSpecBase extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   Predefined files can print and get same result  $test
   """
 

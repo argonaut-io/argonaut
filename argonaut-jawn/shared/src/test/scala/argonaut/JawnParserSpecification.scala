@@ -25,7 +25,7 @@ class JawnParserSpecification extends ArgonautSpec {
   import JawnParserSpecification.*
   import JawnParser.facade
 
-  def is = s2"""
+  override def is = s2"""
   The JawnParser
     correctly marshal case classes with Long values           $marshal
   """

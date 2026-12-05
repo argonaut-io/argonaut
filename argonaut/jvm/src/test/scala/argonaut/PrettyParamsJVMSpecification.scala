@@ -8,7 +8,7 @@ import scala.concurrent.duration.*
 import scala.concurrent.ExecutionContext.Implicits.global
 
 object PrettyParamsJVMSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   Parallelisation Safety
     vectorMemo        ${testMemo(PrettyParams.vectorMemo)}
   """

@@ -3,7 +3,7 @@ package argonaut
 import Argonaut.*
 
 object EncodeJsonSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   EncodeJson mapJson
     Normal invocation                     ${mapJson}
   EncodeJson Witness Compilation

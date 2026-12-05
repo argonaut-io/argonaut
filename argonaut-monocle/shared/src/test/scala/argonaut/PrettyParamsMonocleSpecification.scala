@@ -6,7 +6,7 @@ import monocle.law.discipline.LensTests
 import org.scalacheck.Arbitrary.*
 
 object PrettyParamsMonocleSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   Lenses
     lbraceLeft        $lbraceLeftLens
     lbraceRight       $lbraceRightLens

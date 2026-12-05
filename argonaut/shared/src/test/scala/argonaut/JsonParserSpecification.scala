@@ -21,7 +21,7 @@ object JsonParserSpecification extends ArgonautSpec with DataTables with ScalaCh
     whitespaceGen.map(whitespace => """#[#"value1"#,#12#]#""".replace("#", whitespace))
   val whitespaceArray: Json = jArray(jString("value1") :: jNumberOrNull(12) :: Nil)
 
-  def is = s2"""
+  override def is = s2"""
   parse
     Whitespace is handled correctly for an object              $whitespaceForObject
     Whitespace is handled correctly for an array               $whitespaceForArray

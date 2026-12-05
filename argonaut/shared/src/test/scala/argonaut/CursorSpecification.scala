@@ -5,7 +5,7 @@ import Data.*
 import Argonaut.*
 
 object CursorSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   Cursor
     Json->Cursor->Json                         ${prop((j: Json) => (-(+j)) === j)}
     Json->Cursor->withFocus                    ${prop((j: Json) => (+j).focus === j)}

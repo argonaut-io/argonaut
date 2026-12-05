@@ -27,7 +27,7 @@ object JsonExample extends ArgonautSpec {
   implicit val CodecPerson: CodecJson[Person] =
     casecodec3(Person.apply, (_: Person).asTuple)("name", "age", "wallet")
 
-  def is = s2"""
+  override def is = s2"""
   Can decode hand crafted object ${json.as[Person].toOption must beSome(value)}
   Can encode to match hand crafted object ${value.asJson must_== json}
   """

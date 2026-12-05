@@ -9,7 +9,7 @@ import org.scalacheck.Prop.*
   */
 class EncodeJsonCatsSpecification extends ArgonautSpec {
 
-  def is = s2"""
+  override def is = s2"""
   contravariants laws must hold for EncodeJson[Int]
     contravariant identity    ${contravariantIdentity}
     contravariant composition ${contravariantcomposition}

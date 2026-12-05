@@ -14,7 +14,7 @@ object JsonMonocleSpecification extends ArgonautSpec {
   // Retired for the moment:
   // JsonDouble      ${OptionalTests(JsonMonocle.jDoubleOptional).all}
   // JsonFloat       ${OptionalTests(JsonMonocle.jFloatOptional).all}
-  def is = s2"""
+  override def is = s2"""
   Prism
     JsonNull        ${PrismTests(JsonMonocle.jNullPrism).all}
     JsonBoolean     ${PrismTests(JsonMonocle.jBoolPrism).all}

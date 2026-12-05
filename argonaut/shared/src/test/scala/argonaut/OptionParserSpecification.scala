@@ -3,7 +3,7 @@ package argonaut
 import argonaut.Argonaut.*
 
 object OptionParserSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
 
   Option parsing when option is top level
      decoding empty string gives none                                    $emptyString

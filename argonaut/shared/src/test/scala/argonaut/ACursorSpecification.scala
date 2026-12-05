@@ -8,7 +8,7 @@ import Data.*
 import Argonaut.*
 
 object ACursorSpecification extends ArgonautSpec {
-  def is = s2"""
+  override def is = s2"""
   ACursor
     History must reflect success after single step.     $singleStepSuccess
     History must reflect success after multiple steps.  $multiStepSuccess

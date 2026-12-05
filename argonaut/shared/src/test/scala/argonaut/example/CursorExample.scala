@@ -30,7 +30,7 @@ object CursorExample extends ArgonautSpec {
         }
       """
 
-  def is = s2"""
+  override def is = s2"""
   Replace '["cat", "lol"]' with 'false' ${json.parseOption flatMap (k =>
       +k --\ "values" flatMap (_.downArray) map (_ := jBool(false)) map (-_)
     ) must beSome}

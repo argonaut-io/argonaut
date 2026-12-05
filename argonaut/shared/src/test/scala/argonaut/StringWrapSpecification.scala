@@ -16,7 +16,7 @@ object StringWrapSpecification extends ArgonautSpec {
 
   private def invalidJSONTemplate(x1: String, x2: Int): String = s"""{"name":"${x1}","ag":"${x2}"}"""
 
-  def is = s2"""
+  override def is = s2"""
   parse
     Optional encode ${(("optional" :?= (None: Option[String])) ->?: jEmptyObject) must_== jEmptyObject}
     Optional encode alias ${prop { (o: Option[Int]) =>
