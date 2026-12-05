@@ -18,6 +18,7 @@ object ScalaSettings {
     scalacOptions ++= {
       if (build.isScala3.value) {
         Seq(
+          "-Wconf:msg=it should not be used as infix operator:error",
           "-Wconf:msg=Implicit parameters should be provided with a `using` clause:error"
         )
       } else {

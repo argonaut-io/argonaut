@@ -13,7 +13,7 @@ trait DecodeJsonCatss {
           case Some(n) => DecodeResult.ok(n)
         }
       )
-    ) setName "[A]NonEmptyList[A]"
+    ).setName("[A]NonEmptyList[A]")
   }
 
   implicit def ValidatedDecodeJson[A, B](implicit DA: DecodeJson[A], DB: DecodeJson[B]): DecodeJson[Validated[A, B]] = {

@@ -274,7 +274,7 @@ object Data {
                 (90, if (o.fields.nonEmpty) oneOf(o.fields) else arbitrary[JsonField]),
                 (10, arbitrary[JsonField])
               )
-            } yield c downField q getOrElse r
+            } yield c.downField(q) getOrElse r
         )
       })
     )
