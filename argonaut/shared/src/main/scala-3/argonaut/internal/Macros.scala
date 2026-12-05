@@ -74,26 +74,33 @@ object Macros {
         Macros.summonEncoders[A.MirroredElemTypes]
 
       override def encode(a: A): Json =
-        Json.jObject(
-          createJsonObject(a.asInstanceOf[Product])
-        )
-
-      private def createJsonObject(value: Product): JsonObject = {
-        def encodeWith(index: Int)(p: Any): (String, Json) = {
-          (value.productElementName(index), elemEncoders(index).asInstanceOf[EncodeJson[Any]].apply(p))
-        }
-        val elems: Iterator[Any] = value.productIterator
-        @tailrec def loop(i: Int, acc: JsonObject): JsonObject = {
-          if (elems.hasNext) {
-            val field = encodeWith(i)(elems.next())
-            loop(i + 1, acc :+ field)
-          } else {
-            acc
-          }
-        }
-        loop(0, JsonObject.empty)
-      }
+        encodeImpl(a, elemEncoders)
     }
+
+  def encodeImpl[A](
+    a: A,
+    elemEncoders: Array[EncodeJson[?]],
+  ): Json = {
+    def createJsonObject(value: Product): JsonObject = {
+      def encodeWith(index: Int)(p: Any): (String, Json) = {
+        (value.productElementName(index), elemEncoders(index).asInstanceOf[EncodeJson[Any]].apply(p))
+      }
+      val elems: Iterator[Any] = value.productIterator
+      @tailrec def loop(i: Int, acc: JsonObject): JsonObject = {
+        if (elems.hasNext) {
+          val field = encodeWith(i)(elems.next())
+          loop(i + 1, acc :+ field)
+        } else {
+          acc
+        }
+      }
+      loop(0, JsonObject.empty)
+    }
+
+    Json.jObject(
+      createJsonObject(a.asInstanceOf[Product])
+    )
+  }
 
   inline def derivedCodec[A](using A: Mirror.ProductOf[A]): CodecJson[A] =
     CodecJson.derived[A](using
@@ -105,63 +112,67 @@ object Macros {
     new DecodeJson[A] {
       implicit def self: DecodeJson[A] = this // for recursive type
 
-      private def decodeWith(index: Int)(c: HCursor): DecodeResult[AnyRef] =
-        elemDecoders(index).asInstanceOf[DecodeJson[AnyRef]].tryDecode(c.downField(elemLabels(index)))
-
-      private def resultIterator(c: HCursor): Iterator[DecodeResult[AnyRef]] =
-        new AbstractIterator[DecodeResult[AnyRef]] {
-          private var i: Int = 0
-
-          def hasNext: Boolean = i < elemCount
-
-          def next: DecodeResult[AnyRef] = {
-            val result = decodeWith(i)(c)
-            i += 1
-            result
-          }
-        }
-
-      private val elemLabels = Macros.summonLabels[A.MirroredElemLabels]
+      private val elemLabels: Array[String] =
+        Macros.summonLabels[A.MirroredElemLabels]
 
       private val elemDecoders: Array[DecodeJson[?]] =
         Macros.summonDecoders[A.MirroredElemTypes]
 
-      private val elemCount = elemDecoders.size
-
-      override def decode(c: HCursor): DecodeResult[A] = {
-        DecodeResult[A] {
-          val iter = resultIterator(c)
-          val res = new Array[AnyRef](elemCount)
-          var failed: (String, CursorHistory) = null
-          var i: Int = 0
-
-          while (iter.hasNext && (failed eq null)) {
-            iter.next().result match {
-              case Right(value) =>
-                res(i) = value
-              case Left(l) =>
-                failed = l
-            }
-            i += 1
-          }
-
-          if (failed eq null) {
-            Right(
-              A.fromProduct(
-                new Product {
-                  override def canEqual(that: Any): Boolean =
-                    true
-                  override def productArity: Int =
-                    res.length
-                  override def productElement(n: Int): Any =
-                    res.apply(n)
-                }
-              )
-            )
-          } else {
-            Left(failed)
-          }
-        }
-      }
+      override def decode(c: HCursor): DecodeResult[A] =
+        Macros.decodeImpl(c, elemLabels, elemDecoders)
     }
+
+  def decodeImpl[A](
+    c: HCursor,
+    elemLabels: Array[String],
+    elemDecoders: Array[DecodeJson[?]],
+  )(using A: Mirror.ProductOf[A]) = DecodeResult[A] {
+    val iter: Iterator[DecodeResult[AnyRef]] = new AbstractIterator[DecodeResult[AnyRef]] {
+      private var i: Int = 0
+
+      private val elemCount = elemDecoders.length
+
+      override def hasNext: Boolean = i < elemCount
+
+      override def next(): DecodeResult[AnyRef] = {
+        val result = decodeWith(i)(c)
+        i += 1
+        result
+      }
+
+      private def decodeWith(index: Int)(c: HCursor): DecodeResult[AnyRef] =
+        elemDecoders(index).asInstanceOf[DecodeJson[AnyRef]].tryDecode(c.downField(elemLabels(index)))
+    }
+
+    val res = new Array[AnyRef](elemDecoders.length)
+    var failed: (String, CursorHistory) = null
+    var i: Int = 0
+
+    while (iter.hasNext && (failed eq null)) {
+      iter.next().result match {
+        case Right(value) =>
+          res(i) = value
+        case Left(l) =>
+          failed = l
+      }
+      i += 1
+    }
+
+    if (failed eq null) {
+      Right(
+        A.fromProduct(
+          new Product {
+            override def canEqual(that: Any): Boolean =
+              true
+            override def productArity: Int =
+              res.length
+            override def productElement(n: Int): Any =
+              res.apply(n)
+          }
+        )
+      )
+    } else {
+      Left(failed)
+    }
+  }
 }
