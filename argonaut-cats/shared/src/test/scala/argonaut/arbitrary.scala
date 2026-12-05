@@ -24,7 +24,7 @@ object arbitrary {
   )
   // CursorOp
   def cursorOpEl(implicit F: Gen[CursorOpElement]): Gen[CursorOp] =
-    zip(F, Gen.oneOf(true, false)).map((El.apply _).tupled)
+    zip(F, Gen.oneOf(true, false)).map(El.tupled)
 
   val cursorOpReattempt: Gen[CursorOp] = Gen.const(Reattempt)
 

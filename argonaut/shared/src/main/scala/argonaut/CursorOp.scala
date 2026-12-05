@@ -23,6 +23,8 @@ sealed abstract class CursorOp extends Product with Serializable {
 case object Reattempt extends CursorOp
 case class El(o: CursorOpElement, success: Boolean) extends CursorOp
 
+object El extends scala.runtime.AbstractFunction2[CursorOpElement, Boolean, El]
+
 object CursorOp extends CursorOps {
   def apply(o: CursorOpElement): CursorOp =
     El(o, true)
