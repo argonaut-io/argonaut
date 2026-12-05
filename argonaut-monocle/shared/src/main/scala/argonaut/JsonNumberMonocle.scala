@@ -17,10 +17,10 @@ trait JsonNumberMonocles {
     Prism[JsonNumber, BigInt](_.toBigInt)(bi => JsonBigDecimal(BigDecimal(bi, MathContext.UNLIMITED)))
 
   val jNumberToLong: Prism[JsonNumber, Long] =
-    Prism[JsonNumber, Long](_.toLong)(JsonBigDecimal.apply _ compose BigDecimal.apply)
+    Prism[JsonNumber, Long](_.toLong)(JsonBigDecimal compose BigDecimal.apply)
 
   val jNumberToInt: Prism[JsonNumber, Int] =
-    Prism[JsonNumber, Int](_.toInt)(JsonBigDecimal.apply _ compose BigDecimal.apply)
+    Prism[JsonNumber, Int](_.toInt)(JsonBigDecimal compose BigDecimal.apply)
 
   val jNumberToShort: Prism[JsonNumber, Short] =
     Prism[JsonNumber, Short](_.toShort)(s => JsonBigDecimal(BigDecimal(s)))
