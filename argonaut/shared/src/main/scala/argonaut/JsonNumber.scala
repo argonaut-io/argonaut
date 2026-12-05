@@ -247,11 +247,15 @@ case class JsonBigDecimal(value: BigDecimal) extends JsonNumber {
   }
 }
 
+object JsonBigDecimal extends scala.runtime.AbstractFunction1[BigDecimal, JsonBigDecimal]
+
 case class JsonLong(value: Long) extends JsonNumber {
   def toBigDecimal: BigDecimal = BigDecimal(value)
   def toLong: Option[Long] = Some(value)
   override def truncateToLong: Long = value
 }
+
+object JsonLong extends scala.runtime.AbstractFunction1[Long, JsonLong]
 
 object JsonNumber {
 
