@@ -22,7 +22,7 @@ object PublishSettings {
         setReleaseVersion,
         commitReleaseVersion,
         tagRelease,
-        releaseStepCommandAndRemaining("+ publishSigned"),
+        releaseStepCommandAndRemaining("publishSigned"),
         releaseStepCommandAndRemaining("sonaRelease"),
         setNextVersion,
         commitNextVersion,
