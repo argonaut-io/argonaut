@@ -1,6 +1,26 @@
 import sbt.*
 
 object Boilerplate {
+  enum ScalaV {
+    case Scala2, Scala3
+  }
+}
+
+class Boilerplate(scalaV: Boilerplate.ScalaV) {
+  val usingOrImplicit: String = scalaV match {
+    case Boilerplate.ScalaV.Scala2 =>
+      "implicit"
+    case Boilerplate.ScalaV.Scala3 =>
+      "using"
+  }
+
+  val givenOrImplicitDef: String = scalaV match {
+    case Boilerplate.ScalaV.Scala2 =>
+      "implicit def"
+    case Boilerplate.ScalaV.Scala3 =>
+      "given"
+  }
+
   val arities = 1 to 22
   val aritiesExceptOne = 2 to 22
   val arityChars: Map[Int, String] = arities.map(n => (n, ('A' + n - 1).toChar.toString)).toMap
@@ -57,7 +77,9 @@ object Boilerplate {
         val yieldResult = (1 to arity).map(n => "x" + arityChars(n).toLowerCase).mkString(", ")
 
         s"""|
-            |  implicit def Tuple${arity}DecodeJson[${functionTypeParameters(arity)}](implicit ${decodeJsonParams(
+            |  $givenOrImplicitDef Tuple${arity}DecodeJson[${functionTypeParameters(
+            arity
+          )}]($usingOrImplicit ${decodeJsonParams(
             arity
           )}): DecodeJson[(${functionTypeParameters(arity)})] =
             |    DecodeJson(c =>
@@ -72,15 +94,15 @@ object Boilerplate {
             |""".stripMargin
       }
 
-      val jdecode1 = """|
-                        |  def jdecode1[A, X](f: A => X)(implicit decodea: DecodeJson[A]): DecodeJson[X] =
-                        |    decodea.map(f)
-                        |""".stripMargin
+      val jdecode1 = s"""|
+                         |  def jdecode1[A, X](f: A => X)($usingOrImplicit decodea: DecodeJson[A]): DecodeJson[X] =
+                         |    decodea.map(f)
+                         |""".stripMargin
       val jdecodes = aritiesExceptOne.map { arity =>
         s"""|
             |  def jdecode${arity}[${functionTypeParameters(arity)}, X](f: (${functionTypeParameters(
             arity
-          )}) => X)(implicit dx: DecodeJson[(${functionTypeParameters(arity)})]): DecodeJson[X] =
+          )}) => X)($usingOrImplicit dx: DecodeJson[(${functionTypeParameters(arity)})]): DecodeJson[X] =
             |    dx.map(x => f(${tupleFields(arity)}))
             |""".stripMargin
       }
@@ -143,7 +165,9 @@ object Boilerplate {
     def content = {
       val tupleEncodes = aritiesExceptOne.map { arity =>
         s"""|
-            |  implicit def Tuple${arity}EncodeJson[${functionTypeParameters(arity)}](implicit ${encodeJsonParams(
+            |  $givenOrImplicitDef Tuple${arity}EncodeJson[${functionTypeParameters(
+            arity
+          )}]($usingOrImplicit ${encodeJsonParams(
             arity
           )}): EncodeJson[(${functionTypeParameters(arity)})] =
             |    EncodeJson({
@@ -152,25 +176,25 @@ object Boilerplate {
             |""".stripMargin
       }
 
-      val jencode1 = """|
-                        |  def jencode1[X, A](f: X => A)(implicit encodea: EncodeJson[A]): EncodeJson[X] =
-                        |    encodea.contramap(f)
-                        |""".stripMargin
+      val jencode1 = s"""|
+                         |  def jencode1[X, A](f: X => A)($usingOrImplicit encodea: EncodeJson[A]): EncodeJson[X] =
+                         |    encodea.contramap(f)
+                         |""".stripMargin
 
       val jencodes = aritiesExceptOne.map { arity =>
         s"""|
             |  def jencode${arity}[X, ${functionTypeParameters(arity)}](f: X => (${functionTypeParameters(
             arity
-          )}))(implicit encodex: EncodeJson[(${functionTypeParameters(arity)})]): EncodeJson[X] =
+          )}))($usingOrImplicit encodex: EncodeJson[(${functionTypeParameters(arity)})]): EncodeJson[X] =
             |    encodex.contramap(f)
             |""".stripMargin
       }
 
       val jencode1L =
-        """|
-           |  def jencode1L[X, A](f: X => A)(an: JsonString)(implicit encodea: EncodeJson[A]): EncodeJson[X] =
-           |    EncodeJson(x => jSingleObject(an, encodea.apply(f(x))))
-           |""".stripMargin
+        s"""|
+            |  def jencode1L[X, A](f: X => A)(an: JsonString)($usingOrImplicit encodea: EncodeJson[A]): EncodeJson[X] =
+            |    EncodeJson(x => jSingleObject(an, encodea.apply(f(x))))
+            |""".stripMargin
 
       val jencodeLs = aritiesExceptOne.map { arity =>
         val encodePairs = (1 to arity).map { n =>
@@ -182,7 +206,7 @@ object Boilerplate {
         s"""|
             |  def jencode${arity}L[X, ${functionTypeParameters(arity)}](fxn: X => (${functionTypeParameters(
             arity
-          )}))(${jsonStringParams(arity)})(implicit ${encodeJsonParams(arity)}): EncodeJson[X] =
+          )}))(${jsonStringParams(arity)})($usingOrImplicit ${encodeJsonParams(arity)}): EncodeJson[X] =
             |    EncodeJson(x => jObjectAssocList({
             |      val (${functionTypeParameters(arity).toLowerCase}) = fxn(x)
             |      List(${encodePairs})
