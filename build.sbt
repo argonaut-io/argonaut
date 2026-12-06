@@ -8,7 +8,15 @@ val argonaut = projectMatrix
     build.commonSettings,
     InfoSettings.all,
     name := "argonaut",
-    Compile / sourceGenerators += (Compile / sourceManaged).map(Boilerplate.gen).taskValue
+    Compile / sourceGenerators += task {
+      val v = scalaBinaryVersion.value match {
+        case "3" =>
+          Boilerplate.ScalaV.Scala3
+        case _ =>
+          Boilerplate.ScalaV.Scala2
+      }
+      Boilerplate(v).gen((Compile / sourceManaged).value)
+    },
   )
   .jvmPlatform(
     scalaVersions = scalaVersions,
