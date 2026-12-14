@@ -145,7 +145,7 @@ val argonautBenchmark = projectMatrix
     noPublish,
     libraryDependencies ++= Seq(
       "com.google.caliper" % "caliper" % "0.5-rc1",
-      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.0"
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.1"
     ),
     (run / javaOptions) ++= ((Runtime / fullClasspath) map { cp =>
       Seq("-cp", sbt.Attributed.data(cp).mkString(":"))
