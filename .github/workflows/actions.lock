@@ -10,7 +10,7 @@ workflows:
         - 'coursier/cache-action@v9.0.1'
     '.github/workflows/scala-steward.yml':
         - 'actions/create-github-app-token@v3.5.0'
-        - 'scala-steward-org/scala-steward-action@v2.97.0'
+        - 'scala-steward-org/scala-steward-action@v2.98.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -37,8 +37,8 @@ dependencies:
         commit: 'sha1-ee0650f98295f27a505e4bfd284c9bfaa913a465'
         owner_id: 24917177
         repo_id: 287573200
-    'scala-steward-org/scala-steward-action@v2.97.0':
-        ref: 'v2.97.0'
-        commit: 'sha1-3e5cae868160200afda12b57c150e56cede989ab'
+    'scala-steward-org/scala-steward-action@v2.98.0':
+        ref: 'v2.98.0'
+        commit: 'sha1-65488ff3663eccd31904d6e6a829f01fd761e1c6'
         owner_id: 45183761
         repo_id: 260275735
